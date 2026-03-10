@@ -1,0 +1,1180 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Arquitectura Introspectiva — The Vanguard of Wellness Architecture | México & GCC</title>
+<meta name="description" content="Wellness Architecture de vanguardia para desarrollos inmobiliarios de ultra lujo. Diseño neuro-responsivo y algorítmico que incrementa el valor por m² entre 20–30%. México y GCC."/>
+<meta name="keywords" content="wellness architecture Mexico, neuroarchitecture luxury real estate, biophilic design developer, wellness real estate GCC, arquitectura wellness México, neuroarquitectura residencial, diseño algorítmico premium"/>
+<link rel="canonical" href="https://www.arquitecturaintrospectiva.com/"/>
+<meta property="og:title" content="Arquitectura Introspectiva — The Vanguard of Wellness Architecture"/>
+<meta property="og:description" content="Wellness Architecture algorítmico para desarrollos de ultra lujo. Neuroarquitectura que incrementa el valor por m² entre 20–30%."/>
+<meta property="og:type" content="website"/>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ArchitectureFirm","name":"Arquitectura Introspectiva","legalName":"Oscar Serrano Arquitectos S. de R.L. de C.V.","url":"https://www.arquitecturaintrospectiva.com","email":"studio@arquitecturaintrospectiva.com","foundingDate":"2013","founder":{"@type":"Person","name":"David Serrano","jobTitle":"Founder & Creative Director"},"address":{"@type":"PostalAddress","addressLocality":"Valle de Bravo","addressCountry":"MX"},"description":"The Vanguard of Wellness Architecture. Neuroarquitectura y diseño algorítmico para ultra lujo.","areaServed":["Mexico","UAE","Saudi Arabia","Qatar"],"knowsAbout":["Wellness Architecture","Neuroarchitecture","Biophilic Design","Parametric Design"]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;1,200;1,300&display=swap" rel="stylesheet"/>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  /* Wellness Biophilic Palette */
+  --void: #040906;
+  --forest: #081410;
+  --deep: #0D1F17;
+  --moss: #152B1F;
+  --jade: #00C97A;
+  --jade2: #00E896;
+  --jade-dim: rgba(0,201,122,.12);
+  --jade-glow: rgba(0,201,122,.06);
+  --sage: #5A9070;
+  --earth: #8B6B4A;
+  --cream: #EDE8DF;
+  --cream2: rgba(237,232,223,.65);
+  --cream3: rgba(237,232,223,.2);
+  --cream4: rgba(237,232,223,.08);
+  --white: #F8F5EF;
+}
+html{scroll-behavior:smooth}
+body{
+  background:var(--void);
+  color:var(--cream);
+  font-family:'Montserrat',sans-serif;
+  font-weight:300;
+  overflow-x:hidden;
+  cursor:none;
+}
+
+/* ── CURSOR ── */
+#cur{position:fixed;width:6px;height:6px;background:var(--jade);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);mix-blend-mode:screen;transition:transform .15s}
+#cur2{position:fixed;width:32px;height:32px;border:1px solid rgba(0,201,122,.35);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:width .3s,height .3s,border-color .3s,background .3s}
+#cur2.h{width:60px;height:60px;border-color:var(--jade);background:rgba(0,201,122,.04)}
+
+/* ── LOADER ── */
+#loader{position:fixed;inset:0;z-index:10000;background:var(--void);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:20px;transition:opacity 1s ease}
+#loader.out{opacity:0;pointer-events:none}
+.l-orb{width:64px;height:64px;border-radius:50%;border:1px solid rgba(0,201,122,.2);position:relative;animation:orbBreath 4s ease-in-out infinite}
+.l-orb::before{content:'';position:absolute;inset:8px;border-radius:50%;background:radial-gradient(circle,rgba(0,201,122,.15),transparent);animation:orbBreath 4s ease-in-out infinite reverse}
+.l-orb::after{content:'';position:absolute;inset:-8px;border-radius:50%;border:1px solid rgba(0,201,122,.08);animation:orbBreath 4s ease-in-out 1s infinite}
+@keyframes orbBreath{0%,100%{transform:scale(1);opacity:.6}50%{transform:scale(1.15);opacity:1}}
+.l-text{font-size:10px;font-weight:500;letter-spacing:.35em;text-transform:uppercase;color:rgba(0,201,122,.6);animation:fadeIn .6s ease .3s both}
+.l-sub{font-size:8px;font-weight:300;letter-spacing:.25em;color:rgba(237,232,223,.2);animation:fadeIn .6s ease .6s both}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:24px 48px;display:flex;align-items:center;justify-content:space-between;transition:all .5s}
+nav.sc{background:rgba(4,9,6,.88);backdrop-filter:blur(24px);border-bottom:1px solid rgba(0,201,122,.06)}
+.nlogo{text-decoration:none}
+.nlogo-a{display:block;font-size:13px;font-weight:500;letter-spacing:.18em;color:var(--white);text-transform:uppercase}
+.nlogo-b{display:block;font-size:8px;font-weight:300;letter-spacing:.28em;color:var(--jade);text-transform:uppercase;margin-top:2px;opacity:.8}
+.nlinks{display:flex;gap:36px;list-style:none}
+.nlinks a{font-size:9px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--cream2);text-decoration:none;transition:color .3s;position:relative}
+.nlinks a::after{content:'';position:absolute;bottom:-3px;left:0;right:0;height:1px;background:var(--jade);transform:scaleX(0);transform-origin:left;transition:transform .3s ease}
+.nlinks a:hover{color:var(--jade)}
+.nlinks a:hover::after{transform:scaleX(1)}
+.ncta{font-size:9px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--void);background:var(--jade);padding:11px 26px;text-decoration:none;border-radius:2px;transition:all .3s}
+.ncta:hover{background:var(--jade2);transform:translateY(-1px)}
+
+/* ── HERO ── */
+#hero{position:relative;height:100vh;min-height:700px;overflow:hidden;display:flex;align-items:flex-end}
+#c3d{position:absolute;inset:0;width:100%;height:100%}
+.hero-grad{position:absolute;inset:0;z-index:1;background:
+  radial-gradient(ellipse at 65% 40%, rgba(0,201,122,.04) 0%, transparent 60%),
+  linear-gradient(to top, var(--void) 0%, rgba(4,9,6,.5) 45%, transparent 75%),
+  linear-gradient(to right, rgba(4,9,6,.7) 0%, transparent 55%)}
+.hero-vignette{position:absolute;inset:0;z-index:1;background:radial-gradient(ellipse at center,transparent 40%,rgba(4,9,6,.4) 100%)}
+
+/* Breath orb in hero */
+.breath-container{position:absolute;right:8%;top:50%;transform:translateY(-50%);z-index:2;display:flex;flex-direction:column;align-items:center;gap:20px}
+.breath-orb{width:200px;height:200px;position:relative;cursor:pointer}
+.bo-ring{position:absolute;inset:0;border-radius:50%;border:1px solid rgba(0,201,122,.15);animation:breathe 8s ease-in-out infinite}
+.bo-ring:nth-child(2){inset:16px;animation-delay:-2s;border-color:rgba(0,201,122,.2)}
+.bo-ring:nth-child(3){inset:32px;animation-delay:-4s;border-color:rgba(0,201,122,.28)}
+.bo-core{position:absolute;inset:48px;border-radius:50%;background:radial-gradient(circle at 40% 35%, rgba(0,232,150,.18), rgba(0,201,122,.08));border:1px solid rgba(0,201,122,.35);animation:breathe 8s ease-in-out infinite;display:flex;align-items:center;justify-content:center}
+.bo-inner{width:40px;height:40px;border-radius:50%;background:radial-gradient(circle,rgba(0,201,122,.4),rgba(0,201,122,.1));animation:breathe 8s ease-in-out infinite;animation-delay:-.5s}
+@keyframes breathe{0%,100%{transform:scale(1);opacity:.7}50%{transform:scale(1.18);opacity:1}}
+.breath-label{font-size:8px;font-weight:500;letter-spacing:.3em;text-transform:uppercase;color:rgba(0,201,122,.5);text-align:center}
+.breath-label span{display:block;color:rgba(0,201,122,.8);animation:breathLabel 8s ease-in-out infinite}
+@keyframes breathLabel{0%,45%,100%{content:'INHALA'}50%,95%{content:'EXHALA'}}
+
+.hero-content{position:relative;z-index:3;padding:0 52px 80px;max-width:720px}
+.h-eyebrow{font-size:8px;font-weight:600;letter-spacing:.4em;text-transform:uppercase;color:var(--jade);margin-bottom:24px;opacity:0;animation:fadeIn .8s ease .4s both;display:flex;align-items:center;gap:14px}
+.h-pulse{width:5px;height:5px;background:var(--jade);border-radius:50%;animation:pulse 3s ease infinite}
+@keyframes pulse{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(0,201,122,.5)}60%{opacity:.5;box-shadow:0 0 0 10px rgba(0,201,122,0)}}
+h1{font-size:clamp(46px,7vw,96px);font-weight:200;line-height:.92;letter-spacing:-.02em;color:var(--white);opacity:0;animation:fadeIn 1.2s ease .6s both}
+h1 strong{font-weight:600;display:block}
+h1 em{font-style:italic;font-weight:200;color:var(--jade2);display:block}
+.h-rule{width:64px;height:1px;background:linear-gradient(90deg,var(--jade),transparent);margin:28px 0;opacity:0;animation:fadeIn .8s ease .9s both}
+.h-sub{font-size:13px;font-weight:300;letter-spacing:.04em;line-height:1.8;color:var(--cream2);max-width:460px;opacity:0;animation:fadeIn 1s ease 1s both}
+.hero-btns{margin-top:36px;display:flex;gap:14px;opacity:0;animation:fadeIn 1s ease 1.2s both}
+.btn-p{font-size:9px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;background:var(--jade);color:var(--void);padding:14px 32px;text-decoration:none;transition:all .3s;border-radius:2px}
+.btn-p:hover{background:var(--jade2);transform:translateY(-2px)}
+.btn-g{font-size:9px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--cream2);text-decoration:none;border:1px solid rgba(237,232,223,.15);padding:14px 32px;transition:all .3s;border-radius:2px}
+.btn-g:hover{border-color:var(--jade);color:var(--jade)}
+
+/* Scroll indicator */
+.scroll-ind{position:absolute;bottom:40px;left:52px;z-index:3;display:flex;flex-direction:column;align-items:flex-start;gap:8px;opacity:0;animation:fadeIn 1s ease 1.8s both}
+.si-label{font-size:8px;font-weight:500;letter-spacing:.3em;text-transform:uppercase;color:rgba(0,201,122,.4)}
+.si-line{width:1px;height:56px;background:linear-gradient(to bottom,var(--jade),transparent);animation:siPulse 3s ease infinite}
+@keyframes siPulse{0%,100%{opacity:.4;transform:scaleY(1)}50%{opacity:1;transform:scaleY(.7)}}
+
+/* ── MARQUEE ── */
+.marquee{padding:16px 0;background:var(--forest);border-top:1px solid rgba(0,201,122,.07);border-bottom:1px solid rgba(0,201,122,.07);overflow:hidden}
+.mq-track{display:flex;animation:mq 35s linear infinite;white-space:nowrap}
+.mq-item{display:inline-flex;align-items:center;gap:24px;padding-right:48px;font-size:8px;font-weight:500;letter-spacing:.3em;text-transform:uppercase;color:rgba(237,232,223,.3)}
+.mq-dot{width:3px;height:3px;background:var(--jade);border-radius:50%;opacity:.6;flex-shrink:0}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ── SECTION SHARED ── */
+section{position:relative}
+.container{max-width:1320px;margin:0 auto;padding:0 52px}
+.sec-tag{font-size:8px;font-weight:600;letter-spacing:.38em;text-transform:uppercase;color:var(--jade);display:flex;align-items:center;gap:10px;margin-bottom:16px;opacity:.9}
+.sec-tag::before{content:'';width:20px;height:1px;background:var(--jade)}
+.sec-h2{font-size:clamp(32px,4vw,54px);font-weight:200;line-height:1.05;letter-spacing:-.01em;color:var(--white)}
+.sec-h2 em{font-style:italic;font-weight:200;color:var(--jade2)}
+.sec-body{font-size:13px;font-weight:300;line-height:1.85;color:var(--cream2)}
+
+/* ── WELLNESS STATEMENT ── */
+#statement{padding:120px 0;background:var(--forest)}
+.statement-inner{display:grid;grid-template-columns:1fr 2fr;gap:80px;align-items:center}
+.statement-left{}
+.statement-quote{font-size:clamp(26px,3.2vw,46px);font-weight:200;line-height:1.15;color:var(--white);letter-spacing:-.01em}
+.statement-quote em{font-style:italic;color:var(--jade2)}
+.statement-right{padding-top:8px}
+.statement-body{font-size:14px;font-weight:300;line-height:1.9;color:var(--cream2);margin-bottom:20px}
+.stat-metric{display:flex;flex-direction:column;gap:20px;margin-top:40px}
+.sm-item{display:flex;align-items:baseline;gap:16px;padding:20px 24px;border:1px solid rgba(0,201,122,.1);background:rgba(0,201,122,.03);border-radius:2px;transition:border-color .3s,background .3s}
+.sm-item:hover{border-color:rgba(0,201,122,.25);background:rgba(0,201,122,.06)}
+.sm-num{font-size:36px;font-weight:200;color:var(--jade2);line-height:1;flex-shrink:0}
+.sm-text{font-size:12px;font-weight:300;line-height:1.6;color:var(--cream2)}
+.sm-text strong{display:block;font-weight:500;color:var(--cream);margin-bottom:2px}
+
+/* ── FENOMENOLOGÍA (Experiential section) ── */
+#fenomeno{padding:140px 0;background:var(--void);overflow:hidden}
+.feno-header{text-align:center;margin-bottom:80px}
+.feno-stages{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:rgba(0,201,122,.06)}
+.feno-stage{background:var(--forest);padding:60px 40px;position:relative;overflow:hidden;transition:background .5s}
+.feno-stage:hover{background:var(--deep)}
+.feno-stage::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--jade),transparent);transform:scaleX(0);transform-origin:left;transition:transform .6s ease}
+.feno-stage:hover::before{transform:scaleX(1)}
+.fs-num{font-size:10px;font-weight:600;letter-spacing:.3em;color:rgba(0,201,122,.4);margin-bottom:32px}
+.fs-orb{width:56px;height:56px;border-radius:50%;position:relative;margin-bottom:28px}
+.fs-orb-ring{position:absolute;inset:0;border-radius:50%;border:1px solid rgba(0,201,122,.2);animation:orbBreath 6s ease-in-out infinite}
+.fs-orb-core{position:absolute;inset:12px;border-radius:50%;animation:orbBreath 6s ease-in-out infinite reverse}
+.feno-stage:nth-child(1) .fs-orb-core{background:radial-gradient(circle,rgba(0,201,122,.2),transparent)}
+.feno-stage:nth-child(2) .fs-orb-core{background:radial-gradient(circle,rgba(90,144,112,.3),transparent)}
+.feno-stage:nth-child(2) .fs-orb-ring{border-color:rgba(90,144,112,.3);animation-delay:-2s}
+.feno-stage:nth-child(3) .fs-orb-core{background:radial-gradient(circle,rgba(139,107,74,.25),transparent)}
+.feno-stage:nth-child(3) .fs-orb-ring{border-color:rgba(139,107,74,.3);animation-delay:-4s}
+.fs-title{font-size:22px;font-weight:300;color:var(--white);margin-bottom:16px;line-height:1.2}
+.fs-body{font-size:13px;font-weight:300;line-height:1.8;color:var(--cream2)}
+.fs-sense{display:flex;flex-wrap:wrap;gap:6px;margin-top:24px}
+.fs-tag{font-size:8px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--jade);border:1px solid rgba(0,201,122,.15);padding:5px 10px;border-radius:1px}
+
+/* Fenomenología canvas background */
+#feno-canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.35;pointer-events:none}
+
+/* ── INTELLIGENCE (AI + Solar) ── */
+#intel{padding:120px 0;background:var(--deep)}
+.intel-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:rgba(0,201,122,.06);margin-top:56px}
+.intel-panel{background:var(--forest);padding:48px 40px;position:relative;overflow:hidden}
+.intel-panel::after{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(0,201,122,.3),transparent)}
+.ip-tag{font-size:8px;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:var(--jade);margin-bottom:16px}
+.ip-title{font-size:22px;font-weight:300;color:var(--white);margin-bottom:8px}
+.ip-body{font-size:12px;font-weight:300;line-height:1.75;color:var(--cream2);margin-bottom:24px}
+
+/* AI terminal */
+.terminal{background:var(--void);border:1px solid rgba(0,201,122,.1);border-radius:2px;overflow:hidden}
+.t-bar{background:rgba(0,201,122,.05);padding:10px 16px;display:flex;align-items:center;gap:8px;border-bottom:1px solid rgba(0,201,122,.08)}
+.t-dot{width:8px;height:8px;border-radius:50%}
+.t-title{font-size:8px;letter-spacing:.2em;color:rgba(0,201,122,.4);margin-left:8px}
+.t-body{padding:20px;min-height:200px;max-height:260px;overflow-y:auto;font-size:11px;line-height:1.85}
+.t-body::-webkit-scrollbar{width:2px}
+.t-body::-webkit-scrollbar-thumb{background:rgba(0,201,122,.2)}
+.t-line{margin-bottom:4px;opacity:0;animation:lineIn .3s ease forwards}
+@keyframes lineIn{from{opacity:0;transform:translateX(-6px)}to{opacity:1;transform:translateX(0)}}
+.t-sys{color:rgba(0,201,122,.5);font-size:10px}
+.t-ok{color:rgba(0,232,150,.7);font-size:10px}
+.t-wait{color:rgba(237,232,223,.3);font-size:10px}
+.t-result{color:rgba(237,232,223,.8)}
+.t-thinking{color:rgba(0,229,255,.5);font-size:10px}
+.t-input{border-top:1px solid rgba(0,201,122,.08);display:flex;align-items:center;padding:12px 16px;gap:10px}
+.t-input span{color:var(--jade);font-size:12px}
+.t-input input{flex:1;background:none;border:none;outline:none;font-family:'Montserrat',sans-serif;font-size:11px;font-weight:300;color:var(--cream);caret-color:var(--jade)}
+.t-input input::placeholder{color:rgba(237,232,223,.2)}
+.t-btn{font-family:'Montserrat',sans-serif;font-size:8px;font-weight:600;letter-spacing:.18em;background:var(--jade);color:var(--void);border:none;padding:8px 16px;cursor:pointer;transition:all .2s;border-radius:1px;text-transform:uppercase}
+.t-btn:hover{background:var(--jade2)}
+.t-btn:disabled{opacity:.3;cursor:wait}
+
+/* Solar canvas */
+#solar-canvas{width:100%;height:260px;display:block;border-radius:1px}
+.solar-info{font-size:8px;font-weight:500;letter-spacing:.18em;color:rgba(0,201,122,.4);margin-top:10px;text-align:right}
+
+/* ── PILLARS ── */
+#pillars{padding:120px 0;background:var(--void)}
+.pillars-intro{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:end;margin-bottom:56px}
+.pillars-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:rgba(0,201,122,.06)}
+.pillar{background:var(--forest);padding:52px 36px;position:relative;overflow:hidden;transition:background .4s}
+.pillar:hover{background:var(--deep)}
+.pillar::before{content:'';position:absolute;bottom:0;left:0;width:100%;height:1px;background:linear-gradient(90deg,var(--jade),transparent);transform:scaleX(0);transform-origin:left;transition:transform .5s ease}
+.pillar:hover::before{transform:scaleX(1)}
+.p-icon{width:44px;height:44px;border-radius:50%;border:1px solid rgba(0,201,122,.2);display:flex;align-items:center;justify-content:center;margin-bottom:28px;position:relative;overflow:hidden}
+.p-icon::before{content:'';position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,rgba(0,201,122,.1),transparent);animation:orbBreath 5s ease-in-out infinite}
+.p-num{font-size:9px;font-weight:600;letter-spacing:.25em;color:rgba(0,201,122,.5);margin-bottom:18px}
+.p-title{font-size:24px;font-weight:300;color:var(--white);margin-bottom:16px;line-height:1.1}
+.p-body{font-size:13px;font-weight:300;line-height:1.8;color:var(--cream2)}
+.p-tag{margin-top:28px;font-size:8px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--jade);border:1px solid rgba(0,201,122,.15);display:inline-block;padding:6px 12px;border-radius:1px}
+
+/* ── PARAMETRIC SHOWCASE ── */
+#parametric{padding:120px 0;background:var(--deep)}
+.param-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;margin-top:56px}
+#pc2{width:100%;height:420px;display:block;border:1px solid rgba(0,201,122,.08)}
+.ctrl-stack{display:flex;flex-direction:column;gap:20px}
+.ctrl-item{display:flex;flex-direction:column;gap:7px}
+.ctrl-label{font-size:8px;font-weight:600;letter-spacing:.22em;color:rgba(237,232,223,.4);display:flex;justify-content:space-between}
+.ctrl-label span{color:var(--jade)}
+input[type=range]{-webkit-appearance:none;width:100%;height:1px;background:rgba(0,201,122,.15);outline:none;cursor:pointer;border-radius:1px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:12px;height:12px;background:var(--jade);border-radius:50%;cursor:pointer;box-shadow:0 0 8px rgba(0,201,122,.4);transition:transform .2s}
+input[type=range]::-webkit-slider-thumb:hover{transform:scale(1.3);box-shadow:0 0 14px rgba(0,201,122,.6)}
+.code-out{background:var(--void);border:1px solid rgba(0,201,122,.08);padding:16px 20px;font-size:10px;line-height:1.9;color:rgba(237,232,223,.4);margin-top:20px;border-radius:1px}
+.code-out .k{color:var(--jade)}
+.code-out .v{color:var(--jade2)}
+
+/* ── WORKS ── */
+#works{padding:120px 0;background:var(--void)}
+.works-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:8px;margin-top:56px}
+.work{position:relative;overflow:hidden;cursor:pointer;border-radius:1px}
+.work:nth-child(1){grid-column:span 7;height:480px}
+.work:nth-child(2){grid-column:span 5;height:480px}
+.work:nth-child(3){grid-column:span 4;height:260px}
+.work:nth-child(4){grid-column:span 4;height:260px}
+.work:nth-child(5){grid-column:span 4;height:260px}
+.work canvas{position:absolute;inset:0;width:100%;height:100%}
+.work-info{position:absolute;bottom:0;left:0;right:0;padding:24px;background:linear-gradient(to top,rgba(4,9,6,.97) 0%,transparent 100%);transform:translateY(30%);transition:transform .5s cubic-bezier(.23,1,.32,1)}
+.work:hover .work-info{transform:translateY(0)}
+.w-name{font-size:18px;font-weight:300;color:var(--white)}
+.w-loc{font-size:8px;font-weight:600;letter-spacing:.25em;text-transform:uppercase;color:var(--jade);margin-top:4px}
+.w-desc{font-size:11px;font-weight:300;line-height:1.6;color:var(--cream2);margin-top:8px;opacity:0;transition:opacity .4s ease .1s}
+.work:hover .w-desc{opacity:1}
+
+/* ── METRICS ── */
+#metrics{padding:80px 0;background:var(--forest);border-top:1px solid rgba(0,201,122,.07)}
+.metrics-row{display:grid;grid-template-columns:repeat(4,1fr)}
+.m-item{padding:40px;text-align:center;border-right:1px solid rgba(0,201,122,.07)}
+.m-item:last-child{border:none}
+.m-num{font-size:clamp(40px,5vw,64px);font-weight:200;color:var(--jade2);line-height:1}
+.m-label{font-size:9px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--cream2);margin-top:10px}
+
+/* ── ABOUT ── */
+#about{padding:140px 0;background:var(--void)}
+.about-grid{display:grid;grid-template-columns:1fr 1.3fr;gap:100px;align-items:center}
+.about-img{position:relative}
+.about-frame{position:relative;max-height:580px;aspect-ratio:3/4;overflow:hidden;border-radius:2px}
+.about-frame img{width:100%;height:100%;object-fit:cover;filter:grayscale(.25) brightness(.85) saturate(.9)}
+.about-frame::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(0,201,122,.05),transparent 60%)}
+.about-corner{position:absolute;width:44px;height:44px}
+.about-corner.tl{top:-12px;left:-12px;border-top:1px solid rgba(0,201,122,.3);border-left:1px solid rgba(0,201,122,.3)}
+.about-corner.br{bottom:-12px;right:-12px;border-bottom:1px solid rgba(0,201,122,.3);border-right:1px solid rgba(0,201,122,.3)}
+.about-badge{position:absolute;bottom:28px;left:-36px;background:var(--forest);border:1px solid rgba(0,201,122,.15);padding:16px 20px}
+.ab-num{font-size:28px;font-weight:200;color:var(--jade2);line-height:1}
+.ab-label{font-size:8px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--cream2);margin-top:4px;display:block}
+.about-name{font-size:clamp(38px,4vw,58px);font-weight:200;color:var(--white);line-height:1.0;margin-bottom:6px}
+.about-name em{font-style:italic;color:var(--jade2)}
+.about-role{font-size:9px;font-weight:600;letter-spacing:.25em;text-transform:uppercase;color:var(--jade);margin-bottom:36px;display:flex;align-items:center;gap:12px}
+.about-role::before{content:'';width:24px;height:1px;background:var(--jade)}
+.about-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:32px}
+.atag{font-size:8px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:rgba(0,201,122,.7);border:1px solid rgba(0,201,122,.15);padding:6px 12px;border-radius:1px}
+
+/* ── CTA ── */
+#cta{padding:160px 0;text-align:center;background:var(--forest);position:relative;overflow:hidden}
+#cta-canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.5}
+.cta-inner{position:relative;z-index:2}
+.cta-orb{width:120px;height:120px;border-radius:50%;margin:0 auto 48px;position:relative}
+.co-r{position:absolute;inset:0;border-radius:50%;border:1px solid rgba(0,201,122,.15);animation:orbBreath 6s ease-in-out infinite}
+.co-r2{position:absolute;inset:16px;border-radius:50%;border:1px solid rgba(0,201,122,.25);animation:orbBreath 6s ease-in-out infinite;animation-delay:-3s}
+.co-core{position:absolute;inset:32px;border-radius:50%;background:radial-gradient(circle,rgba(0,201,122,.25),rgba(0,201,122,.05));animation:orbBreath 6s ease-in-out infinite;animation-delay:-1.5s}
+.cta-h{font-size:clamp(40px,6vw,80px);font-weight:200;line-height:1;color:var(--white);margin-bottom:24px}
+.cta-h em{font-style:italic;color:var(--jade2)}
+.cta-sub{font-size:13px;font-weight:300;color:var(--cream2);max-width:420px;margin:0 auto 48px;line-height:1.85}
+.cta-link{font-size:14px;font-weight:300;color:var(--jade2);text-decoration:none;border-bottom:1px solid rgba(0,232,150,.25);padding-bottom:4px;transition:all .3s;letter-spacing:.04em}
+.cta-link:hover{color:var(--white);border-color:var(--white)}
+
+/* ── FOOTER ── */
+footer{background:var(--void);border-top:1px solid rgba(0,201,122,.07);padding:64px 52px 36px}
+.footer-grid{max-width:1320px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:52px;padding-bottom:44px;border-bottom:1px solid rgba(0,201,122,.05);margin-bottom:28px}
+.fl-name{font-size:14px;font-weight:400;letter-spacing:.12em;text-transform:uppercase;color:var(--white)}
+.fl-tag{font-size:8px;font-weight:500;letter-spacing:.28em;text-transform:uppercase;color:var(--jade);margin:4px 0 18px;opacity:.8}
+.fl-body{font-size:12px;font-weight:300;line-height:1.75;color:rgba(237,232,223,.3);max-width:260px}
+.fc-title{font-size:8px;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:rgba(0,201,122,.5);margin-bottom:18px}
+.fc-links{list-style:none}
+.fc-links li{margin-bottom:10px}
+.fc-links a{font-size:12px;font-weight:300;color:rgba(237,232,223,.4);text-decoration:none;transition:color .3s}
+.fc-links a:hover{color:var(--jade)}
+.footer-bottom{max-width:1320px;margin:0 auto;display:flex;justify-content:space-between}
+.footer-copy{font-size:9px;font-weight:300;letter-spacing:.1em;color:rgba(237,232,223,.2)}
+
+/* ── SCROLL REVEAL ── */
+.r{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s ease}
+.r.vis{opacity:1;transform:translateY(0)}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){
+  .container{padding:0 24px}
+  nav{padding:18px 24px}
+  .nlinks{display:none}
+  .breath-container{display:none}
+  .hero-content{padding:0 24px 64px;max-width:100%}
+  .statement-inner,.intel-grid,.param-grid,.about-grid,.footer-grid{grid-template-columns:1fr}
+  .pillars-grid{grid-template-columns:1fr}
+  .feno-stages{grid-template-columns:1fr}
+  .works-grid{grid-template-columns:1fr 1fr}
+  .work:nth-child(1){grid-column:span 2}
+  .work:nth-child(2),.work:nth-child(3),.work:nth-child(4),.work:nth-child(5){grid-column:span 1}
+  .metrics-row{grid-template-columns:1fr 1fr}
+  .about-badge{display:none}
+  footer{padding:48px 24px 28px}
+  .footer-bottom{flex-direction:column;gap:8px}
+}
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="l-orb"></div>
+  <div class="l-text">Arquitectura Introspectiva</div>
+  <div class="l-sub">Wellness Architecture System · Iniciando</div>
+</div>
+
+<div id="cur"></div><div id="cur2"></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="nlogo">
+    <span class="nlogo-a">Arquitectura Introspectiva</span>
+    <span class="nlogo-b">The Vanguard of Wellness Architecture</span>
+  </a>
+  <ul class="nlinks">
+    <li><a href="#fenomeno">Fenomenología</a></li>
+    <li><a href="#intel">Sistema IA</a></li>
+    <li><a href="#works">Proyectos</a></li>
+    <li><a href="#about">Estudio</a></li>
+  </ul>
+  <a href="mailto:studio@arquitecturaintrospectiva.com" class="ncta">Iniciar Proyecto</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <canvas id="c3d"></canvas>
+  <div class="hero-grad"></div>
+  <div class="hero-vignette"></div>
+
+  <!-- Breath orb -->
+  <div class="breath-container">
+    <div class="breath-orb">
+      <div class="bo-ring"></div>
+      <div class="bo-ring"></div>
+      <div class="bo-ring"></div>
+      <div class="bo-core"><div class="bo-inner"></div></div>
+    </div>
+    <div class="breath-label">
+      <span id="breath-text">RESPIRA</span>
+    </div>
+    <div style="font-size:8px;font-weight:300;letter-spacing:.15em;color:rgba(237,232,223,.2);text-align:center;margin-top:4px">
+      DISEÑADO PARA<br/>EL BIENESTAR
+    </div>
+  </div>
+
+  <!-- Sliders -->
+  <div style="position:absolute;right:52px;bottom:80px;z-index:4;width:200px;display:flex;flex-direction:column;gap:14px">
+    <div style="font-size:7px;font-weight:600;letter-spacing:.3em;color:rgba(0,201,122,.4);margin-bottom:4px">PARÁMETROS VIVOS</div>
+    <div class="ctrl-item">
+      <div class="ctrl-label">TORSIÓN <span id="vt">45°</span></div>
+      <input type="range" min="0" max="180" value="45" id="slt"/>
+    </div>
+    <div class="ctrl-item">
+      <div class="ctrl-label">DENSIDAD <span id="vd">32</span></div>
+      <input type="range" min="8" max="60" value="32" id="sld"/>
+    </div>
+    <div class="ctrl-item">
+      <div class="ctrl-label">FLUIDEZ <span id="vw">0.3</span></div>
+      <input type="range" min="0" max="100" value="30" id="slw"/>
+    </div>
+  </div>
+
+  <div class="hero-content">
+    <div class="h-eyebrow"><span class="h-pulse"></span>Wellness Architecture · Neuroarquitectura · Diseño Algorítmico</div>
+    <h1>
+      The Vanguard<br/>
+      <em>of Wellness</em>
+      <strong>Architecture</strong>
+    </h1>
+    <div class="h-rule"></div>
+    <p class="h-sub">Diseño neuro-responsivo y algorítmico que incrementa el valor por m² entre 20–30%. El nivel más sofisticado de Wellness Architecture para desarrollos de ultra lujo en México y GCC.</p>
+    <div class="hero-btns">
+      <a href="#intel" class="btn-p">Demo en Vivo</a>
+      <a href="#works" class="btn-g">Ver Proyectos</a>
+    </div>
+  </div>
+  <div class="scroll-ind">
+    <div class="si-line"></div>
+    <div class="si-label">Descubrir</div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee" aria-hidden="true">
+  <div class="mq-track">
+    <span class="mq-item"><span class="mq-dot"></span>Wellness Architecture</span>
+    <span class="mq-item"><span class="mq-dot"></span>Neuroarquitectura</span>
+    <span class="mq-item"><span class="mq-dot"></span>Biophilic Design</span>
+    <span class="mq-item"><span class="mq-dot"></span>Diseño Algorítmico</span>
+    <span class="mq-item"><span class="mq-dot"></span>Análisis Solar</span>
+    <span class="mq-item"><span class="mq-dot"></span>Superficies Regladas</span>
+    <span class="mq-item"><span class="mq-dot"></span>Neuro-Responsive Design</span>
+    <span class="mq-item"><span class="mq-dot"></span>México · GCC</span>
+    <span class="mq-item"><span class="mq-dot"></span>Ultra Lujo</span>
+    <span class="mq-item"><span class="mq-dot"></span>+20–30% Valor m²</span>
+    <!-- duplicate -->
+    <span class="mq-item"><span class="mq-dot"></span>Wellness Architecture</span>
+    <span class="mq-item"><span class="mq-dot"></span>Neuroarquitectura</span>
+    <span class="mq-item"><span class="mq-dot"></span>Biophilic Design</span>
+    <span class="mq-item"><span class="mq-dot"></span>Diseño Algorítmico</span>
+    <span class="mq-item"><span class="mq-dot"></span>Análisis Solar</span>
+    <span class="mq-item"><span class="mq-dot"></span>Superficies Regladas</span>
+    <span class="mq-item"><span class="mq-dot"></span>Neuro-Responsive Design</span>
+    <span class="mq-item"><span class="mq-dot"></span>México · GCC</span>
+    <span class="mq-item"><span class="mq-dot"></span>Ultra Lujo</span>
+    <span class="mq-item"><span class="mq-dot"></span>+20–30% Valor m²</span>
+  </div>
+</div>
+
+<!-- WELLNESS STATEMENT -->
+<section id="statement">
+  <div class="container">
+    <div class="statement-inner">
+      <div>
+        <div class="sec-tag r">El Argumento</div>
+        <blockquote class="statement-quote r">
+          No construimos<br/>
+          estética.<br/>
+          <em>Construimos bienestar</em><br/>
+          que se vende.
+        </blockquote>
+      </div>
+      <div class="r d1">
+        <p class="statement-body">Mientras el mercado habla de "wellness" como amenidad de marketing, nosotros lo diseñamos desde la neurociencia y el algoritmo. Cada proporción, cada secuencia de luz, cada transición espacial está calculada para producir una respuesta biológica específica en el ocupante — y esa respuesta se traduce directamente en disposición a pagar.</p>
+        <p class="statement-body">Los compradores de ultra lujo no analizan el precio por m². Lo sienten. Nuestro trabajo es asegurarnos de que lo que sienten, justifique el premium.</p>
+        <div class="stat-metric">
+          <div class="sm-item">
+            <div class="sm-num">+30%</div>
+            <div class="sm-text"><strong>Incremento en precio por m²</strong>Los desarrollos con Wellness Architecture certificado venden entre 20–30% más caro. (Fuente: WELL Building Institute, 2025)</div>
+          </div>
+          <div class="sm-item">
+            <div class="sm-num">90s</div>
+            <div class="sm-text"><strong>Ventana de decisión del comprador</strong>La decisión de compra se forma en los primeros 90 segundos de recorrido. Diseñamos para ese momento.</div>
+          </div>
+          <div class="sm-item">
+            <div class="sm-num">$1.5T</div>
+            <div class="sm-text"><strong>Mercado global de Wellness Real Estate</strong>El sector crece 6.4% anual. El capital ya fluye. Nosotros capturamos esa demanda algorítmicamente.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FENOMENOLOGÍA -->
+<section id="fenomeno">
+  <canvas id="feno-canvas"></canvas>
+  <div class="container" style="position:relative;z-index:2">
+    <div class="feno-header">
+      <div class="sec-tag r" style="justify-content:center">Fenomenología Espacial</div>
+      <h2 class="sec-h2 r" style="text-align:center;max-width:680px;margin:0 auto">Diseñamos lo que se <em>siente</em>,<br/>no solo lo que se ve</h2>
+    </div>
+    <div class="feno-stages r">
+      <div class="feno-stage">
+        <div class="fs-num">01 · EL UMBRAL</div>
+        <div class="fs-orb"><div class="fs-orb-ring"></div><div class="fs-orb-core"></div></div>
+        <h3 class="fs-title">El Momento<br/>de Llegada</h3>
+        <p class="fs-body">Los primeros 90 segundos determinan la decisión de compra. Diseñamos secuencias de transición que comprimen el tiempo subjetivo y elevan el estado emocional del visitante. La geometría de entrada no es decoración — es neurociencia aplicada.</p>
+        <div class="fs-sense">
+          <span class="fs-tag">Luz circadiana</span>
+          <span class="fs-tag">Proporción áurea</span>
+          <span class="fs-tag">Compresión/expansión</span>
+        </div>
+      </div>
+      <div class="feno-stage">
+        <div class="fs-num">02 · LA ATMÓSFERA</div>
+        <div class="fs-orb"><div class="fs-orb-ring"></div><div class="fs-orb-core"></div></div>
+        <h3 class="fs-title">El Ambiente<br/>como Sistema</h3>
+        <p class="fs-body">Temperatura, acústica, olfato, textura y luz se calibran algorítmicamente como un solo sistema integrado. No hay amenidades aisladas — hay una experiencia sensorial orquestada que produce un estado de bienestar medible, sostenido, y reproducible.</p>
+        <div class="fs-sense">
+          <span class="fs-tag">Acústica paramétrica</span>
+          <span class="fs-tag">Biofilia fractal</span>
+          <span class="fs-tag">Thermal comfort</span>
+        </div>
+      </div>
+      <div class="feno-stage">
+        <div class="fs-num">03 · LA MEMORIA</div>
+        <div class="fs-orb"><div class="fs-orb-ring"></div><div class="fs-orb-core"></div></div>
+        <h3 class="fs-title">El Espacio<br/>que Permanece</h3>
+        <p class="fs-body">El lujo definitivo no se muestra — se recuerda. Diseñamos momentos sensoriales únicos que se graban en la memoria episódica del ocupante, creando una conexión emocional con el proyecto que ningún marketing puede replicar.</p>
+        <div class="fs-sense">
+          <span class="fs-tag">Memoria episódica</span>
+          <span class="fs-tag">Identidad de lugar</span>
+          <span class="fs-tag">Secuencia narrativa</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INTELLIGENCE -->
+<section id="intel">
+  <div class="container">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:end;margin-bottom:0">
+      <div>
+        <div class="sec-tag r">IA + Neuroarquitectura en Producción</div>
+        <h2 class="sec-h2 r">Wellness<br/><em>por datos,</em><br/>no por moda</h2>
+      </div>
+      <p class="sec-body r d1" style="padding-bottom:8px">Mientras otros ponen plantas y llaman "wellness" a sus proyectos, nosotros calculamos la respuesta cortisol de cada espacio, optimizamos para luz circadiana y diseñamos atmósferas con base en neurociencia — en tiempo real.</p>
+    </div>
+    <div class="intel-grid r">
+      <div class="intel-panel">
+        <div class="ip-tag">Wellness Design Engine · IA</div>
+        <div class="ip-title">Claude · Generador de Propuesta</div>
+        <div class="ip-body">Describe tu proyecto. El sistema genera una propuesta de Wellness Architecture con estrategia neuro-responsiva y ROI estimado.</div>
+        <div class="terminal">
+          <div class="t-bar">
+            <div class="t-dot" style="background:#ff5f57"></div>
+            <div class="t-dot" style="background:#febc2e"></div>
+            <div class="t-dot" style="background:#28c840"></div>
+            <div class="t-title">WELLNESS_ENGINE · v2.6 · READY</div>
+          </div>
+          <div class="t-body" id="ai-body">
+            <div class="t-line" style="animation-delay:.1s"><span class="t-sys">[SYS] Arquitectura Introspectiva · Wellness Design Engine · Activo</span></div>
+            <div class="t-line" style="animation-delay:.4s"><span class="t-ok">[OK] DNA cargado: Neuro-Responsive · Biofilia Algorítmica · Superficies Regladas</span></div>
+            <div class="t-line" style="animation-delay:.7s"><span class="t-wait">[»] Describe tu proyecto y presiona GENERAR</span></div>
+          </div>
+          <div class="t-input">
+            <span>›</span>
+            <input type="text" id="ai-input" placeholder="ej. residencial ultra lujo Abu Dhabi, 40 pisos, vistas al mar..."/>
+            <button class="t-btn" id="ai-btn" onclick="runAI()">Generar</button>
+          </div>
+        </div>
+      </div>
+      <div class="intel-panel">
+        <div class="ip-tag">Análisis Solar · Tiempo Real</div>
+        <div class="ip-title">Radiación Solar · GDL · 20.6°N</div>
+        <div class="ip-body">Simulación de incidencia solar sobre envelope adaptativo. La fachada reacciona para optimizar luz circadiana y confort térmico.</div>
+        <canvas id="solar-canvas"></canvas>
+        <div class="solar-info" id="solar-info">LATITUD: 20.6° N · HORA: —</div>
+        <div style="display:flex;gap:12px;margin-top:12px;flex-wrap:wrap">
+          <div style="display:flex;align-items:center;gap:6px;font-size:8px;font-weight:500;letter-spacing:.12em;color:var(--cream2)"><div style="width:14px;height:4px;border-radius:2px;background:#0a1a0f"></div>Mínima</div>
+          <div style="display:flex;align-items:center;gap:6px;font-size:8px;font-weight:500;letter-spacing:.12em;color:var(--cream2)"><div style="width:14px;height:4px;border-radius:2px;background:#1a5a30"></div>Baja</div>
+          <div style="display:flex;align-items:center;gap:6px;font-size:8px;font-weight:500;letter-spacing:.12em;color:var(--cream2)"><div style="width:14px;height:4px;border-radius:2px;background:var(--jade)"></div>Media</div>
+          <div style="display:flex;align-items:center;gap:6px;font-size:8px;font-weight:500;letter-spacing:.12em;color:var(--cream2)"><div style="width:14px;height:4px;border-radius:2px;background:var(--jade2)"></div>Alta</div>
+          <div style="display:flex;align-items:center;gap:6px;font-size:8px;font-weight:500;letter-spacing:.12em;color:var(--cream2)"><div style="width:14px;height:4px;border-radius:2px;background:#ffaa30"></div>Máxima</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PILLARS -->
+<section id="pillars">
+  <div class="container">
+    <div class="pillars-intro">
+      <div>
+        <div class="sec-tag r">Wellness Architecture · Metodología</div>
+        <h2 class="sec-h2 r">3 herramientas que<br/><em>justifican</em><br/>el premium</h2>
+      </div>
+      <p class="sec-body r d1" style="padding-bottom:8px">Los compradores de ultra lujo pagan 20–30% más por Wellness. Nosotros entregamos el nivel más sofisticado del mercado — no lifestyle marketing, sino neurociencia aplicada y geometría computacional.</p>
+    </div>
+    <div class="pillars-grid r">
+      <div class="pillar">
+        <div class="p-num">// 01</div>
+        <div class="p-icon"></div>
+        <h3 class="p-title">Diseño<br/>Algorítmico</h3>
+        <p class="p-body">Superficies paramétricas que maximizan luz natural, optimizan ventilación y modulan la acústica por diseño — no por accidente. La geometría del espacio es la primera herramienta de bienestar.</p>
+        <div class="p-tag">Computational Wellness</div>
+      </div>
+      <div class="pillar">
+        <div class="p-num">// 02</div>
+        <div class="p-icon" style="border-color:rgba(90,144,112,.3)"><div style="position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,rgba(90,144,112,.1),transparent);animation:orbBreath 5s ease-in-out 1s infinite"></div></div>
+        <h3 class="p-title">Neuro&shy;arquitectura</h3>
+        <p class="p-body">Secuencias espaciales calibradas para reducir cortisol, elevar dopamina y generar la sensación de que "algo aquí es diferente". Bienestar medible que se traduce directamente en precio por metro cuadrado.</p>
+        <div class="p-tag">Evidence-Based Design</div>
+      </div>
+      <div class="pillar">
+        <div class="p-num">// 03</div>
+        <div class="p-icon" style="border-color:rgba(139,107,74,.3)"><div style="position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,rgba(139,107,74,.1),transparent);animation:orbBreath 5s ease-in-out 2s infinite"></div></div>
+        <h3 class="p-title">Fenomeno&shy;logía</h3>
+        <p class="p-body">El lujo 2026 no se ve — se siente. Atmósferas diseñadas algorítmicamente para generar la respuesta emocional correcta en los primeros 90 segundos de recorrido. La venta ocurre en el espacio, no en el brochure.</p>
+        <div class="p-tag">Spatial Experience</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PARAMETRIC -->
+<section id="parametric">
+  <div class="container">
+    <div class="sec-tag r">Motor Paramétrico Interactivo</div>
+    <div class="param-grid">
+      <div class="r">
+        <canvas id="pc2"></canvas>
+        <div style="font-size:8px;font-weight:500;letter-spacing:.18em;color:rgba(0,201,122,.35);text-align:right;margin-top:10px" id="pc2-info">PABELLÓN UMBRAL COMÚN · SUPERFICIE REGLADA</div>
+      </div>
+      <div class="r d1">
+        <h2 class="sec-h2" style="margin-bottom:16px">La geometría<br/><em>como herramienta</em><br/>de bienestar</h2>
+        <p class="sec-body" style="margin-bottom:32px">Cada parámetro afecta la experiencia sensorial. Más apertura = más conexión exterior = menos cortisol. No es decoración — es neurociencia aplicada a la forma.</p>
+        <div class="ctrl-stack">
+          <div class="ctrl-item">
+            <div class="ctrl-label">PANELES VERTICALES <span id="cv1">24</span></div>
+            <input type="range" min="6" max="48" value="24" id="pcv"/>
+          </div>
+          <div class="ctrl-item">
+            <div class="ctrl-label">ROTACIÓN BASE <span id="cv2">0°</span></div>
+            <input type="range" min="0" max="360" value="0" id="pcr"/>
+          </div>
+          <div class="ctrl-item">
+            <div class="ctrl-label">APERTURA <span id="cv3">60°</span></div>
+            <input type="range" min="10" max="120" value="60" id="pca"/>
+          </div>
+          <div class="ctrl-item">
+            <div class="ctrl-label">ESCALA VERTICAL <span id="cv4">1.0×</span></div>
+            <input type="range" min="5" max="25" value="10" id="pcs"/>
+          </div>
+        </div>
+        <div class="code-out" id="code-out">
+          <span class="k">PABELLÓN_WELLNESS {</span><br/>
+          &nbsp;&nbsp;paneles: <span class="v">24</span>,<br/>
+          &nbsp;&nbsp;rotacion: <span class="v">0°</span>,<br/>
+          &nbsp;&nbsp;apertura: <span class="v">60°</span>,<br/>
+          &nbsp;&nbsp;escala: <span class="v">1.0×</span><br/>
+          <span class="k">}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WORKS -->
+<section id="works">
+  <div class="container">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end">
+      <div>
+        <div class="sec-tag r">Wellness Architecture · Portafolio</div>
+        <h2 class="sec-h2 r">Selected<br/><em>Works</em></h2>
+      </div>
+    </div>
+    <div class="works-grid r">
+      <div class="work" id="w1">
+        <canvas id="wc1"></canvas>
+        <div class="work-info">
+          <div class="w-name">Torre ZMX</div>
+          <div class="w-loc">// Ciudad de México · En Desarrollo</div>
+          <div class="w-desc">Torre residencial con diagrid bioclimático y envelope solar adaptativo. Wellness architecture en 45 niveles.</div>
+        </div>
+      </div>
+      <div class="work" id="w2">
+        <canvas id="wc2"></canvas>
+        <div class="work-info">
+          <div class="w-name">Desert Rose Tower</div>
+          <div class="w-loc">// UAE · Concept 2025</div>
+          <div class="w-desc">60 pisos con geometría cristalina inspirada en el desierto. Bienestar para el mercado de ultra lujo del Golfo.</div>
+        </div>
+      </div>
+      <div class="work" id="w3">
+        <canvas id="wc3"></canvas>
+        <div class="work-info">
+          <div class="w-name">Tayf Al Maha</div>
+          <div class="w-loc">// Jubail Island, Abu Dhabi · LEAD</div>
+          <div class="w-desc">55 bungalows con envelope adaptativo de doble capa. Wellness bioclimático en el Golfo Pérsico.</div>
+        </div>
+      </div>
+      <div class="work" id="w4">
+        <canvas id="wc4"></canvas>
+        <div class="work-info">
+          <div class="w-name">Umbral Común</div>
+          <div class="w-loc">// MEXTRÓPOLI 2026 · Arquine No.28</div>
+          <div class="w-desc">Pabellón de superficie reglada en tezontle y acero. Fenomenología del umbral cívico.</div>
+        </div>
+      </div>
+      <div class="work" id="w5">
+        <canvas id="wc5"></canvas>
+        <div class="work-info">
+          <div class="w-name">Pabellón Introspección</div>
+          <div class="w-loc">// Valle de Bravo · Instalación</div>
+          <div class="w-desc">Instalación que estudia la relación entre geometría, luz y percepción del bienestar.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- METRICS -->
+<section id="metrics">
+  <div class="container">
+    <div class="metrics-row">
+      <div class="m-item r"><div class="m-num">13+</div><div class="m-label">Años de Práctica</div></div>
+      <div class="m-item r d1"><div class="m-num">$2M+</div><div class="m-label">Valor Máx por Proyecto</div></div>
+      <div class="m-item r d2"><div class="m-num">4</div><div class="m-label">Mercados Activos</div></div>
+      <div class="m-item r d3"><div class="m-num">∞</div><div class="m-label">Variaciones Paramétricas</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-img r">
+        <div class="about-frame">
+          <img src="https://static.wixstatic.com/media/fdd037_11711f39b2d94b838c6c359d3432e92d~mv2.jpeg" alt="David Serrano — Founder & Creative Director, Arquitectura Introspectiva" loading="lazy"/>
+        </div>
+        <div class="about-corner tl"></div>
+        <div class="about-corner br"></div>
+        <div class="about-badge">
+          <div class="ab-num">2013</div>
+          <span class="ab-label">Fundado</span>
+        </div>
+      </div>
+      <div class="r d1">
+        <div class="sec-tag">El Fundador</div>
+        <h2 class="about-name">David<br/><em>Serrano</em></h2>
+        <div class="about-role">Founder · Lead Architect · Creative Director</div>
+        <p class="sec-body" style="margin-bottom:16px">David opera en la intersección de neurociencia, diseño computacional y fenomenología espacial. Su enfoque: crear activos inmobiliarios que se venden más rápido, a mayor precio por m², porque sus ocupantes literalmente se sienten mejor — comprobable, medible, diseñado.</p>
+        <p class="sec-body">Con formación en ITESM, estudios internacionales en Polonia y ocho años liderando la adopción de BIM en América Latina con GRAPHISOFT, fundó Arquitectura Introspectiva en 2013 con una misión: hacer del Wellness Architecture el activo inmobiliario más rentable del mercado.</p>
+        <div class="about-tags">
+          <span class="atag">Grasshopper</span>
+          <span class="atag">Rhino</span>
+          <span class="atag">ArchiCAD</span>
+          <span class="atag">BIM Manager Int.</span>
+          <span class="atag">ITESM · Polonia</span>
+          <span class="atag">GRAPHISOFT LATAM</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <canvas id="cta-canvas"></canvas>
+  <div class="cta-inner container">
+    <div class="cta-orb r">
+      <div class="co-r"></div><div class="co-r2"></div><div class="co-core"></div>
+    </div>
+    <h2 class="cta-h r">We build Wellness<br/><em>that sells.</em></h2>
+    <p class="cta-sub r">Si tu próximo desarrollo merece un 20–30% más en precio por m², hablemos. Respondemos en menos de 24 horas.</p>
+    <a href="mailto:studio@arquitecturaintrospectiva.com" class="cta-link r">studio@arquitecturaintrospectiva.com</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="fl-name">Arquitectura Introspectiva</div>
+      <div class="fl-tag">// The Vanguard of Wellness Architecture</div>
+      <p class="fl-body">Neuroarquitectura y diseño algorítmico para desarrollos inmobiliarios de ultra lujo en México y el Golfo Pérsico.</p>
+    </div>
+    <div>
+      <div class="fc-title">Navegación</div>
+      <ul class="fc-links">
+        <li><a href="#fenomeno">Fenomenología</a></li>
+        <li><a href="#intel">Sistema IA</a></li>
+        <li><a href="#pillars">3 Pilares</a></li>
+        <li><a href="#works">Proyectos</a></li>
+        <li><a href="#about">Estudio</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="fc-title">Servicios</div>
+      <ul class="fc-links">
+        <li><a href="#">Wellness Architecture</a></li>
+        <li><a href="#">Neuroarquitectura</a></li>
+        <li><a href="#">Diseño Algorítmico</a></li>
+        <li><a href="#">Análisis Solar GDL</a></li>
+        <li><a href="#">BIM Intelligence</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="fc-title">Contacto</div>
+      <ul class="fc-links">
+        <li><a href="mailto:studio@arquitecturaintrospectiva.com">studio@arquitecturaintrospectiva.com</a></li>
+        <li><a href="#">Valle de Bravo, México</a></li>
+        <li style="margin-top:16px"><a href="https://www.linkedin.com/in/davidserranomx" target="_blank" rel="noopener">LinkedIn →</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy">© 2026 Arquitectura Introspectiva · Oscar Serrano Arquitectos S. de R.L. de C.V.</span>
+    <span class="footer-copy"><a href="#" style="color:inherit;text-decoration:none">Privacidad</a> · <a href="#" style="color:inherit;text-decoration:none">Términos</a></span>
+  </div>
+</footer>
+
+<script>
+// ── LOADER ────────────────────────────────────────────────────
+let p=0;const li=setInterval(()=>{p+=Math.random()*20;if(p>=100){p=100;clearInterval(li);}if(p>=100)setTimeout(()=>document.getElementById('loader').classList.add('out'),500);},150);
+
+// ── CURSOR ───────────────────────────────────────────────────
+const cur=document.getElementById('cur'),cur2=document.getElementById('cur2');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px';});
+(function loop(){rx+=(mx-rx)*.1;ry+=(my-ry)*.1;cur2.style.left=rx+'px';cur2.style.top=ry+'px';requestAnimationFrame(loop);})();
+document.querySelectorAll('a,button,input,canvas,.pillar,.feno-stage,.work,.sm-item').forEach(el=>{
+  el.addEventListener('mouseenter',()=>cur2.classList.add('h'));
+  el.addEventListener('mouseleave',()=>cur2.classList.remove('h'));
+});
+
+// ── NAV ──────────────────────────────────────────────────────
+window.addEventListener('scroll',()=>document.getElementById('nav').classList.toggle('sc',scrollY>60));
+
+// ── BREATH LABEL ─────────────────────────────────────────────
+let breathPhase=true;
+setInterval(()=>{
+  breathPhase=!breathPhase;
+  document.getElementById('breath-text').textContent=breathPhase?'INHALA':'EXHALA';
+},4000);
+
+// ── THREE.JS HERO ─────────────────────────────────────────────
+(function(){
+  const canvas=document.getElementById('c3d');
+  const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false});
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
+  renderer.setClearColor(0x040906);
+  const scene=new THREE.Scene();
+  const camera=new THREE.PerspectiveCamera(55,1,.1,200);
+  camera.position.set(0,1.5,11);
+  scene.add(new THREE.AmbientLight(0x081a0f,1.5));
+  const dL=new THREE.DirectionalLight(0x00c97a,.8);
+  dL.position.set(4,8,4);scene.add(dL);
+  const dL2=new THREE.DirectionalLight(0x1a3a28,.4);
+  dL2.position.set(-6,2,-4);scene.add(dL2);
+  const dL3=new THREE.DirectionalLight(0x334422,.3);
+  dL3.position.set(0,-4,6);scene.add(dL3);
+
+  function buildGeo(torsion,segs,wave){
+    const geo=new THREE.BufferGeometry();
+    const N=segs,M=segs,tw=torsion*(Math.PI/180);
+    const pos=[],norm=[],uv=[],idx=[];
+    for(let i=0;i<=N;i++)for(let j=0;j<=M;j++){
+      const u=i/N,v=j/M;
+      const r1=1+wave*Math.sin(u*Math.PI*4);
+      const r2=1+wave*Math.cos(u*Math.PI*3+1.2);
+      const xA=r1*Math.cos(u*Math.PI*2),zA=r1*Math.sin(u*Math.PI*2);
+      const xB=r2*Math.cos(u*Math.PI*2+tw),zB=r2*Math.sin(u*Math.PI*2+tw);
+      pos.push(xA*(1-v)+xB*v,(v-.5)*2.2,zA*(1-v)+zB*v);
+      uv.push(u,v);norm.push(xA*(1-v)+xB*v,0,zA*(1-v)+zB*v);
+    }
+    for(let i=0;i<N;i++)for(let j=0;j<M;j++){
+      const a=i*(M+1)+j;
+      idx.push(a,a+1,a+M+1,a+1,a+M+2,a+M+1);
+    }
+    geo.setIndex(idx);
+    geo.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
+    geo.setAttribute('normal',new THREE.Float32BufferAttribute(norm,3));
+    geo.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));
+    geo.computeVertexNormals();
+    return geo;
+  }
+
+  const mat=new THREE.MeshStandardMaterial({color:0x0d2a1a,roughness:.75,metalness:.15,side:THREE.DoubleSide});
+  const matW=new THREE.MeshBasicMaterial({color:0x00c97a,wireframe:true,transparent:true,opacity:.1});
+  let sm,wm;
+
+  function build(t,d,w){
+    if(sm){scene.remove(sm);scene.remove(wm);}
+    const geo=buildGeo(t,Math.floor(d),w);
+    sm=new THREE.Mesh(geo,mat);scene.add(sm);
+    wm=new THREE.Mesh(geo,matW);scene.add(wm);
+    document.getElementById('vt').textContent=Math.round(t)+'°';
+    document.getElementById('vd').textContent=Math.floor(d);
+    document.getElementById('vw').textContent=w.toFixed(2);
+  }
+
+  const slt=document.getElementById('slt'),sld=document.getElementById('sld'),slw=document.getElementById('slw');
+  [slt,sld,slw].forEach(s=>s.addEventListener('input',()=>build(+slt.value,+sld.value,+slw.value/100)));
+  build(45,32,.3);
+
+  let mouse={x:0,y:0};
+  document.addEventListener('mousemove',e=>{mouse.x=(e.clientX/innerWidth-.5)*2;mouse.y=-(e.clientY/innerHeight-.5)*2;});
+  function resize(){const w=canvas.offsetWidth,h=canvas.offsetHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
+  window.addEventListener('resize',resize);resize();
+  let t=0;
+  (function anim(){requestAnimationFrame(anim);t+=.004;if(sm){sm.rotation.y=t*.12+mouse.x*.25;sm.rotation.x=mouse.y*.12;wm.rotation.copy(sm.rotation);}renderer.render(scene,camera);})();
+})();
+
+// ── FENO CANVAS ───────────────────────────────────────────────
+(function(){
+  const c=document.getElementById('feno-canvas');
+  if(!c)return;
+  const ctx=c.getContext('2d');
+  function resize(){c.width=c.offsetWidth;c.height=c.offsetHeight;}
+  resize();window.addEventListener('resize',resize);
+  const orbs=Array.from({length:6},(_,i)=>({
+    x:Math.random()*c.width,y:Math.random()*c.height,
+    vx:(Math.random()-.5)*.3,vy:(Math.random()-.5)*.3,
+    r:80+Math.random()*120,phase:Math.random()*Math.PI*2
+  }));
+  let t=0;
+  (function draw(){
+    ctx.clearRect(0,0,c.width,c.height);
+    orbs.forEach(o=>{
+      o.x+=o.vx;o.y+=o.vy;
+      if(o.x<-o.r||o.x>c.width+o.r)o.vx*=-1;
+      if(o.y<-o.r||o.y>c.height+o.r)o.vy*=-1;
+      const pulse=.04+.02*Math.sin(t*.5+o.phase);
+      const g=ctx.createRadialGradient(o.x,o.y,0,o.x,o.y,o.r);
+      g.addColorStop(0,`rgba(0,201,122,${pulse})`);
+      g.addColorStop(1,'transparent');
+      ctx.fillStyle=g;ctx.fillRect(0,0,c.width,c.height);
+    });
+    t+=.02;requestAnimationFrame(draw);
+  })();
+})();
+
+// ── SOLAR ANALYSIS ────────────────────────────────────────────
+(function(){
+  const c=document.getElementById('solar-canvas');
+  const ctx=c.getContext('2d');
+  let hour=6,dir=1;
+  function resize(){c.width=c.offsetWidth;c.height=260;}
+  resize();window.addEventListener('resize',resize);
+
+  function solarAlt(h){
+    const ha=(h-12)*15*(Math.PI/180),lat=20.6*(Math.PI/180);
+    return Math.max(0,Math.asin(Math.sin(lat)*0+Math.cos(lat)*Math.cos(ha))*(180/Math.PI));
+  }
+  function col(v){
+    if(v<.08)return`rgba(10,26,15,${.4+v*3})`;
+    if(v<.25)return`rgba(${~~(26+v*80)},${~~(90+v*100)},${~~(48+v*60)},.85)`;
+    if(v<.6)return`rgba(${~~(0+v*80)},${~~(180+v*72)},${~~(80+v*42)},.9)`;
+    return`rgba(${~~(v*255)},${~~(180+v*40)},${~~(30+v*20)},.95)`;
+  }
+
+  (function draw(){
+    ctx.clearRect(0,0,c.width,c.height);
+    const W=c.width,H=c.height;
+    ctx.fillStyle='#081410';ctx.fillRect(0,0,W,H);
+    const rows=18,cols=36;
+    const alt=solarAlt(hour);
+    const sd=Math.cos((hour-12)*Math.PI/12);
+    for(let r=0;r<rows;r++)for(let cc=0;cc<cols;cc++){
+      const u=cc/cols,v=r/rows;
+      const nx=Math.sin(u*Math.PI*2+(hour*.08));
+      const intensity=Math.max(0,nx*sd)*(alt/90)*(1-v*.25);
+      ctx.fillStyle=col(intensity);
+      ctx.fillRect(cc*(W/cols),r*(H/rows),W/cols+1,H/rows+1);
+    }
+    ctx.strokeStyle='rgba(0,201,122,.08)';ctx.lineWidth=.5;
+    for(let i=0;i<=6;i++){ctx.beginPath();ctx.moveTo(i*(c.width/6),0);ctx.lineTo(i*(c.width/6),H);ctx.stroke();}
+    for(let i=0;i<=3;i++){ctx.beginPath();ctx.moveTo(0,i*(H/3));ctx.lineTo(W,i*(H/3));ctx.stroke();}
+    const sx=(hour/24)*W,sy=H-(alt/90)*H*.75;
+    const g=ctx.createRadialGradient(sx,sy,0,sx,sy,28);
+    g.addColorStop(0,'rgba(0,232,150,.5)');g.addColorStop(1,'transparent');
+    ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+    document.getElementById('solar-info').textContent=`LATITUD: 20.6° N · EQUINOCCIO · HORA: ${String(~~hour).padStart(2,'0')}:00 · ALTITUD: ${alt.toFixed(1)}°`;
+    hour+=dir*.025;
+    if(hour>=19||hour<=5)dir*=-1;
+    setTimeout(draw,50);
+  })();
+})();
+
+// ── PARAMETRIC CANVAS 2 ───────────────────────────────────────
+(function(){
+  const c=document.getElementById('pc2');
+  const ctx=c.getContext('2d');
+  let panels=24,rot=0,apt=60,sc=1,T=0;
+  function resize(){c.width=c.offsetWidth;c.height=420;}
+  resize();window.addEventListener('resize',resize);
+
+  const pcv=document.getElementById('pcv'),pcr=document.getElementById('pcr'),pca=document.getElementById('pca'),pcs=document.getElementById('pcs');
+  function update(){
+    panels=+pcv.value;rot=+pcr.value;apt=+pca.value;sc=+pcs.value/10;
+    document.getElementById('cv1').textContent=panels;
+    document.getElementById('cv2').textContent=rot+'°';
+    document.getElementById('cv3').textContent=apt+'°';
+    document.getElementById('cv4').textContent=sc.toFixed(1)+'×';
+    document.getElementById('code-out').innerHTML=
+      `<span class="k">PABELLÓN_WELLNESS {</span><br>&nbsp;&nbsp;paneles: <span class="v">${panels}</span>,<br>&nbsp;&nbsp;rotacion: <span class="v">${rot}°</span>,<br>&nbsp;&nbsp;apertura: <span class="v">${apt}°</span>,<br>&nbsp;&nbsp;escala: <span class="v">${sc.toFixed(1)}×</span><br><span class="k">}</span>`;
+  }
+  [pcv,pcr,pca,pcs].forEach(s=>s.addEventListener('input',update));
+
+  (function draw(){
+    const W=c.width,H=c.height;
+    ctx.clearRect(0,0,W,H);
+    ctx.fillStyle='#0d1f17';ctx.fillRect(0,0,W,H);
+    const cx=W/2,cy=H/2;
+    const R=Math.min(W,H)*.36*sc;
+    const rr=rot*(Math.PI/180)+T*.003;
+    const ap=apt*(Math.PI/180);
+    for(let i=0;i<panels;i++){
+      const a0=(i/panels)*Math.PI*2+rr,a1=((i+1)/panels)*Math.PI*2+rr;
+      const twist=ap/panels*(i+.5);
+      const r1=R*1.1,r2=R*.82;
+      const x1b=cx+r1*Math.cos(a0),y1b=cy+r1*Math.sin(a0)*.35;
+      const x2b=cx+r1*Math.cos(a1),y2b=cy+r1*Math.sin(a1)*.35;
+      const x1t=cx+r2*Math.cos(a0+twist),y1t=cy-R*.65+r2*Math.sin(a0+twist)*.22;
+      const x2t=cx+r2*Math.cos(a1+twist),y2t=cy-R*.65+r2*Math.sin(a1+twist)*.22;
+      const bright=.4+.4*(Math.sin((i/panels)*Math.PI*2+T*.006)*.5+.5);
+      ctx.beginPath();ctx.moveTo(x1b,y1b);ctx.lineTo(x2b,y2b);ctx.lineTo(x2t,y2t);ctx.lineTo(x1t,y1t);ctx.closePath();
+      ctx.fillStyle=`rgba(${~~(13+bright*20)},${~~(44+bright*40)},${~~(24+bright*20)},.9)`;ctx.fill();
+      ctx.strokeStyle=`rgba(0,201,122,${.12+bright*.25})`;ctx.lineWidth=.8;ctx.stroke();
+      for(let s=0;s<=3;s++){
+        const v=s/3;
+        ctx.beginPath();ctx.moveTo(x1b*(1-v)+x1t*v,y1b*(1-v)+y1t*v);ctx.lineTo(x2b*(1-v)+x2t*v,y2b*(1-v)+y2t*v);
+        ctx.strokeStyle=`rgba(0,201,122,${.04+bright*.08})`;ctx.lineWidth=.4;ctx.stroke();
+      }
+    }
+    ctx.beginPath();ctx.ellipse(cx,cy,R*1.15,R*.38,0,0,Math.PI*2);ctx.strokeStyle='rgba(0,201,122,.1)';ctx.lineWidth=1;ctx.stroke();
+    ctx.strokeStyle='rgba(0,201,122,.06)';ctx.lineWidth=.5;ctx.setLineDash([3,8]);
+    ctx.beginPath();ctx.moveTo(cx-W*.45,cy);ctx.lineTo(cx+W*.45,cy);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(cx,20);ctx.lineTo(cx,H-20);ctx.stroke();
+    ctx.setLineDash([]);T++;requestAnimationFrame(draw);
+  })();
+})();
+
+// ── WORK CANVASES ─────────────────────────────────────────────
+function wCanvas(id,fn){
+  const c=document.getElementById(id);
+  if(!c)return;
+  const ctx=c.getContext('2d');
+  const par=c.parentElement;
+  function sz(){c.width=par.offsetWidth;c.height=par.offsetHeight;}
+  sz();window.addEventListener('resize',sz);
+  let t=0;(function loop(){fn(ctx,c.width,c.height,t);t+=.007;requestAnimationFrame(loop);})();
+}
+// Torre ZMX — diagrid biophilic
+wCanvas('wc1',(ctx,W,H,t)=>{
+  ctx.fillStyle='#060e09';ctx.fillRect(0,0,W,H);
+  const cols=10,rows=20;
+  for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){
+    const b=.15+.25*(Math.sin(r*.4+c*.6+t*1.5)*.5+.5);
+    ctx.strokeStyle=`rgba(0,201,122,${b*.5})`;ctx.lineWidth=.7;
+    ctx.beginPath();ctx.moveTo(c*(W/cols),r*(H/rows));ctx.lineTo((c+1)*(W/cols),(r+1)*(H/rows));ctx.stroke();
+    ctx.beginPath();ctx.moveTo((c+1)*(W/cols),r*(H/rows));ctx.lineTo(c*(W/cols),(r+1)*(H/rows));ctx.stroke();
+  }
+  const g=ctx.createRadialGradient(W*.5,H*.3,0,W*.5,H*.3,W*.6);
+  g.addColorStop(0,'rgba(0,201,122,.06)');g.addColorStop(1,'transparent');
+  ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+});
+// Desert Rose — crystal
+wCanvas('wc2',(ctx,W,H,t)=>{
+  ctx.fillStyle='#080e0a';ctx.fillRect(0,0,W,H);
+  const cx=W/2,cy=H/2;
+  for(let i=0;i<14;i++){
+    const a=i/14*Math.PI*2+t*.2;
+    const r1=Math.min(W,H)*.18,r2=Math.min(W,H)*.44;
+    const x1=cx+r1*Math.cos(a),y1=cy+r1*Math.sin(a)*.55;
+    const x2=cx+r2*Math.cos(a+.22),y2=cy-H*.08+r2*Math.sin(a+.22)*.32;
+    ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);
+    ctx.strokeStyle=`rgba(0,201,122,${.07+.1*Math.sin(i*.5+t*2)})`;ctx.lineWidth=.8;ctx.stroke();
+  }
+});
+// Tayf — biomorphic waves
+wCanvas('wc3',(ctx,W,H,t)=>{
+  ctx.fillStyle='#060e0b';ctx.fillRect(0,0,W,H);
+  for(let i=0;i<10;i++){
+    const y=H*(i+.5)/10;
+    ctx.beginPath();
+    for(let x=0;x<=W;x+=4){const w=18*Math.sin(x*.025+t+i*.9);if(x===0)ctx.moveTo(x,y+w);else ctx.lineTo(x,y+w);}
+    ctx.strokeStyle=`rgba(0,${100+i*14},${60+i*6},${.04+.03*i})`;ctx.lineWidth=.7;ctx.stroke();
+  }
+});
+// Umbral — ruled surface
+wCanvas('wc4',(ctx,W,H,t)=>{
+  ctx.fillStyle='#0a1008';ctx.fillRect(0,0,W,H);
+  const n=18;
+  for(let i=0;i<n;i++){
+    const u=i/n;const w=3*Math.sin(u*Math.PI*2+t*1.5);
+    ctx.beginPath();ctx.moveTo(u*W+w,0);ctx.lineTo((1-u)*W+w,H);
+    ctx.strokeStyle=`rgba(0,201,122,${.08+.12*Math.sin(u*Math.PI+t*2)})`;ctx.lineWidth=.8;ctx.stroke();
+  }
+});
+// Pabellón — light rays
+wCanvas('wc5',(ctx,W,H,t)=>{
+  ctx.fillStyle='#06100a';ctx.fillRect(0,0,W,H);
+  for(let i=0;i<22;i++){
+    const a=-Math.PI*.5+((i/22)-.5)*Math.PI*.65+.015*Math.sin(t+i);
+    ctx.beginPath();ctx.moveTo(W*.5,0);ctx.lineTo(W*.5+Math.cos(a)*W*.85,Math.sin(a)*H);
+    ctx.strokeStyle=`rgba(0,201,122,${.03+.04*Math.sin(i*.6+t*1.2)})`;ctx.lineWidth=1.2;ctx.stroke();
+  }
+});
+
+// ── CTA CANVAS ────────────────────────────────────────────────
+(function(){
+  const c=document.getElementById('cta-canvas');
+  const ctx=c.getContext('2d');
+  function sz(){c.width=c.offsetWidth;c.height=c.offsetHeight;}
+  sz();window.addEventListener('resize',sz);
+  let t=0;
+  const pts=Array.from({length:5},(_,i)=>({
+    x:c.width*(i*.2+.1),y:c.height*.5,
+    vx:(Math.random()-.5)*.4,vy:(Math.random()-.5)*.4
+  }));
+  (function draw(){
+    ctx.clearRect(0,0,c.width,c.height);
+    pts.forEach(p=>{
+      p.x+=p.vx;p.y+=p.vy;
+      if(p.x<0||p.x>c.width)p.vx*=-1;
+      if(p.y<0||p.y>c.height)p.vy*=-1;
+      const g=ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,140);
+      g.addColorStop(0,'rgba(0,201,122,.06)');g.addColorStop(1,'transparent');
+      ctx.fillStyle=g;ctx.fillRect(0,0,c.width,c.height);
+    });
+    t+=.01;requestAnimationFrame(draw);
+  })();
+})();
+
+// ── AI TERMINAL ───────────────────────────────────────────────
+async function runAI(){
+  const inp=document.getElementById('ai-input').value.trim();
+  if(!inp)return;
+  const btn=document.getElementById('ai-btn'),body=document.getElementById('ai-body');
+  btn.disabled=true;btn.textContent='Procesando...';
+  const add=(cls,txt,d=0)=>setTimeout(()=>{
+    const el=document.createElement('div');
+    el.className='t-line';el.style.animationDelay='0s';
+    el.innerHTML=`<span class="${cls}">${txt}</span>`;
+    body.appendChild(el);body.scrollTop=body.scrollHeight;
+  },d);
+  add('t-thinking','[AI] Analizando brief de proyecto...',0);
+  add('t-thinking','[AI] Cargando protocolos de Wellness Architecture...',500);
+  add('t-thinking','[AI] Aplicando neuroarquitectura + diseño algorítmico...',1100);
+  try{
+    const res=await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({
+        model:'claude-sonnet-4-20250514',max_tokens:600,
+        system:`Eres el Wellness Design Engine de Arquitectura Introspectiva, un estudio de arquitectura de vanguardia con base en México (Valle de Bravo) que opera en México y el GCC. Posicionamiento: "The Vanguard of Wellness Architecture". 
+
+Metodología: Usamos Neuroarquitectura (evidencia neurocientífica: cortisol, dopamina, serotonina, luz circadiana), Diseño Algorítmico (superficies regladas, geometría paramétrica, materiales volcánicos: tezontle, basalto, obsidiana) y Fenomenología Espacial (los primeros 90 segundos de recorrido, atmósferas sensoriales, memoria episódica del lugar).
+
+Cuando recibas un brief, genera una propuesta de Wellness Architecture de 4-5 frases en español fluido y preciso. Incluye: (1) el concepto generador de wellness, (2) la estrategia neuro-responsiva específica, (3) la expresión formal algorítmica y materiales, (4) el impacto esperado en el valor de mercado. Tono: autoridad técnica con sensibilidad poética. Sin listas, sin bullets — texto corrido.`,
+        messages:[{role:'user',content:`Brief: ${inp}`}]
+      })
+    });
+    const d=await res.json();
+    const txt=d.content?.[0]?.text||'Error de conexión.';
+    add('t-result',`[PROPUESTA WELLNESS] ${txt}`,1700);
+  }catch(e){
+    add('t-result','[INFO] Conecta tu API key de Anthropic para activar esta función.',1700);
+  }
+  btn.disabled=false;btn.textContent='Generar';
+  document.getElementById('ai-input').value='';
+}
+document.getElementById('ai-input').addEventListener('keydown',e=>{if(e.key==='Enter')runAI();});
+
+// ── SCROLL REVEAL ─────────────────────────────────────────────
+const obs=new IntersectionObserver(es=>{
+  es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');obs.unobserve(e.target);}});
+},{threshold:.08,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.r').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
